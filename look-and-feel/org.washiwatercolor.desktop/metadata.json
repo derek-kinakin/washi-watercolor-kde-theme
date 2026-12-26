@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Washi Watercolor Theme"
+            }
+        ],
+        "Description": "Japanese watercolor desktop theme combining warm washi paper surfaces, Windows Whistler window borders, Qt Plastique depth, and Open Sans typography",
+        "EnabledByDefault": true,
+        "Id": "org.washiwatercolor.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Washi Watercolor",
+        "Version": "0.3.0"
+    }
+}

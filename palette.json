@@ -1,0 +1,52 @@
+{
+  "name": "Washi Watercolor",
+  "id": "WashiWatercolor",
+  "version": "0.1.0",
+  "description": "Soft Japanese watercolor palette with warm washi paper surfaces, Mt. Fuji cerulean active blue, muted rosewood inactive red, and deep indigo-sumi ink. No pure white or neutral grey.",
+  "surfaces": {
+    "view_bg": { "hex": "#FAF6EC", "rgb": [250, 246, 236], "role": "Sunlit washi ivory for views and inputs" },
+    "view_alt": { "hex": "#F2ECE0", "rgb": [242, 236, 224], "role": "Alternating list/table row tint" },
+    "window_bg": { "hex": "#EFE9DE", "rgb": [239, 233, 222], "role": "Main warm parchment window chrome" },
+    "window_alt": { "hex": "#E5DDD0", "rgb": [229, 221, 208], "role": "Recessed grooves, headers, and alternate window surface" },
+    "header_bg": { "hex": "#EAE3D6", "rgb": [234, 227, 214], "role": "Active window header background" },
+    "header_inactive_bg": { "hex": "#EEE1DD", "rgb": [238, 225, 221], "role": "Inactive window header subtle rosewood tint" },
+    "header_inactive_alt": { "hex": "#E8DAD6", "rgb": [232, 218, 214], "role": "Inactive window header alternate rosewood tint" },
+    "tooltip_bg": { "hex": "#FAF5E8", "rgb": [250, 245, 232], "role": "Warm cream tooltip background" },
+    "button_top": { "hex": "#F7F2E8", "rgb": [247, 242, 232], "role": "Plastique button top highlight" },
+    "button_bg": { "hex": "#EDE5D7", "rgb": [237, 229, 215], "role": "Button base surface" },
+    "button_bottom": { "hex": "#DFD5C5", "rgb": [223, 213, 197], "role": "Plastique button bottom bevel" },
+    "border_light": { "hex": "#FBF7EE", "rgb": [251, 247, 238], "role": "Soft sunlit highlight edge" },
+    "border_mid_light": { "hex": "#F4EFE4", "rgb": [244, 239, 228], "role": "Soft mid-light bevel edge" },
+    "border_mid": { "hex": "#C5B9A7", "rgb": [197, 185, 167], "role": "Warm sand border" },
+    "border_dark": { "hex": "#8E7F72", "rgb": [142, 127, 114], "role": "Deep parchment-umber frame border" },
+    "complementary_bg": { "hex": "#2B3245", "rgb": [43, 50, 69], "role": "Complementary deep indigo-plum background" },
+    "complementary_alt": { "hex": "#363E54", "rgb": [54, 62, 84], "role": "Complementary alternate indigo-plum background" }
+  },
+  "ink": {
+    "ink_primary": { "hex": "#2B3245", "rgb": [43, 50, 69], "role": "Deep indigo-sumi ink text" },
+    "ink_secondary": { "hex": "#5D5564", "rgb": [93, 85, 100], "role": "Muted plum-slate inactive text" },
+    "ink_disabled": { "hex": "#8E848C", "rgb": [142, 132, 140], "role": "Soft faded plum-sand disabled text" },
+    "shadow_ink": { "hex": "#232B3D", "rgb": [35, 43, 61], "role": "Indigo wash for translucent drop shadows" }
+  },
+  "active_blue": {
+    "active_dark": { "hex": "#2E5487", "rgb": [46, 84, 135], "role": "Deep indigo-blue frame/press accent" },
+    "active_primary": { "hex": "#4B77AD", "rgb": [75, 119, 173], "role": "Active titlebar start and primary accent" },
+    "active_blend": { "hex": "#7BA5CE", "rgb": [123, 165, 206], "role": "Active titlebar blend and hover wash" },
+    "active_soft": { "hex": "#B4D0E6", "rgb": [180, 208, 230], "role": "Selection alternate and soft sky wash" },
+    "active_text": { "hex": "#FAF6EC", "rgb": [250, 246, 236], "role": "Active titlebar and selection foreground" }
+  },
+  "inactive_red": {
+    "inactive_dark": { "hex": "#8A4543", "rgb": [138, 69, 67], "role": "Inactive window dark border shade" },
+    "inactive_primary": { "hex": "#B86662", "rgb": [184, 102, 98], "role": "Inactive titlebar start" },
+    "inactive_blend": { "hex": "#CE8A84", "rgb": [206, 138, 132], "role": "Inactive titlebar blend" },
+    "inactive_soft": { "hex": "#E3B8B2", "rgb": [227, 184, 178], "role": "Soft sakura-rosewood tint" },
+    "inactive_text": { "hex": "#F8EFE8", "rgb": [248, 239, 232], "role": "Inactive titlebar foreground" }
+  },
+  "semantic": {
+    "link": { "hex": "#33669E", "rgb": [51, 102, 158], "role": "Cerulean ink link" },
+    "visited": { "hex": "#7E557B", "rgb": [126, 85, 123], "role": "Sakura mauve visited link" },
+    "positive": { "hex": "#467E68", "rgb": [70, 126, 104], "role": "Pine watercolor green" },
+    "neutral": { "hex": "#C4783A", "rgb": [196, 120, 58], "role": "Warm persimmon ochre" },
+    "negative": { "hex": "#B23839", "rgb": [178, 56, 57], "role": "Pagoda vermilion" }
+  }
+}

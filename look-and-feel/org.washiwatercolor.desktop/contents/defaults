@@ -1,0 +1,29 @@
+[kdeglobals][KDE]
+widgetStyle=kvantum
+
+[kdeglobals][General]
+ColorScheme=WashiWatercolor
+font=Open Sans,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=Source Code Pro,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Open Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Open Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Open Sans,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[kdeglobals][WM]
+activeFont=Open Sans,10.5,-1,5,600,0,0,0,0,0,0,0,0,0,0,1,Semibold
+
+[kdeglobals][Icons]
+Theme=breeze
+
+[plasmarc][Theme]
+name=WashiWatercolor
+
+[Wallpaper]
+Image=WashiWatercolor
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=kwin_decoration_washi_watercolor
+
+[ksplashrc][KSplash]
+Theme=org.washiwatercolor.desktop

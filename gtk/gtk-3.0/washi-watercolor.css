@@ -1,0 +1,166 @@
+/* Washi Watercolor — GTK 3 theme overrides
+ * Warm washi paper surfaces, Plastique 3D bevels, Fuji cerulean active accents,
+ * Pale Fuji Sky Wash unfocused highlights, and muted rosewood inactive headers.
+ * Zero pure white, pure black, or neutral grey.
+ */
+
+@define-color theme_bg_color #efe9de;
+@define-color theme_fg_color #2b3245;
+@define-color theme_base_color #faf6ec;
+@define-color theme_text_color #2b3245;
+@define-color theme_selected_bg_color #4b77ad;
+@define-color theme_selected_fg_color #faf6ec;
+@define-color theme_unfocused_bg_color #efe9de;
+@define-color theme_unfocused_fg_color #5d5564;
+@define-color theme_unfocused_base_color #f4efe4;
+@define-color theme_unfocused_text_color #2b3245;
+@define-color theme_unfocused_selected_bg_color #d7e6f3;
+@define-color theme_unfocused_selected_fg_color #2b3245;
+@define-color borders #b4a593;
+@define-color unfocused_borders #c5b9a7;
+@define-color insensitive_bg_color #e5ddd0;
+@define-color insensitive_fg_color #8e848c;
+@define-color warning_color #c4783a;
+@define-color error_color #b23839;
+@define-color success_color #467e68;
+
+window,
+.background {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+headerbar,
+.titlebar {
+    background-image: linear-gradient(to bottom, #f4efe4, #eae3d6);
+    border-bottom: 1px solid #b4a593;
+    color: @theme_fg_color;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+    background-image: linear-gradient(to bottom, #f2e8e4, #eee1dd);
+    border-bottom-color: #c99390;
+    color: #4a3840;
+}
+
+button {
+    background-image: linear-gradient(to bottom, #f7f2e8, #ede5d7 55%, #dfd5c5);
+    border: 1px solid #9c8e80;
+    border-radius: 3px;
+    color: @theme_fg_color;
+    box-shadow: inset 0 1px 0 rgba(251, 247, 238, 0.85), inset 0 -1px 0 rgba(197, 185, 167, 0.55);
+}
+
+button:hover {
+    background-image: linear-gradient(to bottom, #fbf7ee, #f2ece0 55%, #e5ddd0);
+    border-color: #5e8cc0;
+}
+
+button:active,
+button:checked {
+    background-image: linear-gradient(to bottom, #d7e6f3, #bdd6ea);
+    border-color: #4b77ad;
+    color: @theme_fg_color;
+    box-shadow: inset 0 1px 2px rgba(46, 84, 135, 0.18);
+}
+
+button.suggested-action {
+    background-image: linear-gradient(to bottom, #7ba5ce, #4b77ad);
+    border-color: #2e5487;
+    color: #faf6ec;
+}
+
+button.destructive-action {
+    background-image: linear-gradient(to bottom, #ce6966, #b23839);
+    border-color: #8a2b2c;
+    color: #faf6ec;
+}
+
+entry,
+spinbutton > text {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+    border: 1px solid #9c8e80;
+    border-radius: 3px;
+    padding-left: 5px;
+    padding-right: 5px;
+    box-shadow: inset 0 1px 2px rgba(142, 127, 114, 0.22);
+}
+
+entry:focus,
+spinbutton:focus-within > text {
+    border-color: #4b77ad;
+    box-shadow: inset 0 0 0 1px rgba(75, 119, 173, 0.35);
+}
+
+selection,
+*:selected {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+*:selected:backdrop,
+row:selected:backdrop,
+treeview.view:selected:backdrop {
+    background-color: @theme_unfocused_selected_bg_color;
+    color: @theme_unfocused_selected_fg_color;
+}
+
+scrollbar trough {
+    background-color: #e3dacb;
+    border: 1px solid #b4a593;
+    min-width: 16px;
+    min-height: 16px;
+}
+
+scrollbar slider {
+    background-color: #efe9de;
+    border: 1px solid #9c8e80;
+    border-radius: 2px;
+    min-width: 14px;
+    min-height: 14px;
+    box-shadow: inset 1px 1px 0 rgba(251, 247, 238, 0.9);
+}
+
+scrollbar slider:hover {
+    background-color: #d7e6f3;
+    border-color: #4b77ad;
+}
+
+scrollbar slider:active {
+    background-color: #bfd6eb;
+    border-color: #2e5487;
+}
+
+tooltip,
+tooltip.background {
+    background-color: #faf5e8;
+    border: 1px solid #9c8e80;
+    border-radius: 3px;
+    color: @theme_fg_color;
+}
+
+popover,
+menu {
+    background-color: #f4efe4;
+    border: 1px solid #8e7f72;
+    color: @theme_fg_color;
+}
+
+menuitem:hover {
+    background-color: #d7e6f3;
+    color: @theme_fg_color;
+}
+
+progressbar trough {
+    background-color: #e3dacb;
+    border: 1px solid #b4a593;
+    border-radius: 2px;
+}
+
+progressbar progress {
+    background-image: linear-gradient(to bottom, #7ba5ce, #4b77ad);
+    border: 1px solid #2e5487;
+    border-radius: 2px;
+}

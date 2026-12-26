@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Decoration",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Washi Watercolor Theme"
+            }
+        ],
+        "Description": "Windows Whistler watercolor-inspired window borders, stepped titlebar motif, and simple framed buttons",
+        "Id": "kwin_decoration_washi_watercolor",
+        "License": "GPL-2.0-or-later",
+        "Name": "Washi Watercolor (Whistler)",
+        "Version": "0.1.0"
+    },
+    "X-KWin-Config-TranslationDomain": "aurorae"
+}

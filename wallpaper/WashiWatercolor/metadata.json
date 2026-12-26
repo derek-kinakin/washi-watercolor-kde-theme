@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Washi Watercolor Theme"
+            }
+        ],
+        "Id": "WashiWatercolor",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Washi Watercolor"
+    }
+}

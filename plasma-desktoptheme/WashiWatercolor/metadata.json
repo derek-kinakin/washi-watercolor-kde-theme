@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Washi Watercolor Theme"
+            }
+        ],
+        "Description": "Warm washi paper panels, Plastique 3D depth, and Whistler cerulean/rosewood accents for KDE Plasma 6",
+        "EnabledByDefault": true,
+        "Id": "WashiWatercolor",
+        "License": "GPL-2.0-or-later",
+        "Name": "Washi Watercolor",
+        "Version": "0.2.0"
+    },
+    "X-Plasma-API": "5.0"
+}

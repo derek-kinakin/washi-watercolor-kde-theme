@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" version="1.1">
+  <defs>
+    <linearGradient id="fujiBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:#4b77ad"/>
+      <stop offset="0.55" style="stop-color:#7ba5ce"/>
+      <stop offset="1" style="stop-color:#2e5487"/>
+    </linearGradient>
+    <linearGradient id="sunWash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color:#ce8a84"/>
+      <stop offset="1" style="stop-color:#b86662"/>
+    </linearGradient>
+    <linearGradient id="lakeWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:#bdd6ea"/>
+      <stop offset="1" style="stop-color:#7ba5ce"/>
+    </linearGradient>
+    <clipPath id="emblemClip">
+      <circle cx="80" cy="80" r="66"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soft outer watercolor wash halo -->
+  <circle cx="80" cy="80" r="74" style="fill:#efe9de;fill-opacity:0.75;stroke:none"/>
+  <circle cx="80" cy="80" r="68" style="fill:#faf6ec;stroke:#8e7f72;stroke-width:2;stroke-opacity:0.75"/>
+
+  <!-- Clipped miniature Japanese landscape -->
+  <g clip-path="url(#emblemClip)">
+    <!-- Sky wash -->
+    <rect x="12" y="12" width="136" height="96" style="fill:#f7f2e8;stroke:none"/>
+
+    <!-- Warm muted rosewood sun disc -->
+    <circle cx="106" cy="50" r="18" style="fill:url(#sunWash);fill-opacity:0.88;stroke:none"/>
+
+    <!-- Soft misty cloud band -->
+    <path d="M 10,82 Q 46,74 82,80 T 152,78 V 110 H 10 Z" style="fill:#d7e6f3;fill-opacity:0.55;stroke:none"/>
+
+    <!-- Stylized Mt. Fuji peak -->
+    <path d="M 18,108 Q 56,82 70,56 Q 76,52 80,53 Q 84,52 90,56 Q 104,82 142,108 Z" style="fill:url(#fujiBody);stroke:none"/>
+
+    <!-- Deep indigo right slope shadow -->
+    <path d="M 80,53 Q 84,52 90,56 Q 104,82 142,108 H 84 Q 82,78 80,53 Z" style="fill:#2e5487;fill-opacity:0.30;stroke:none"/>
+
+    <!-- Sunlit washi snow cap -->
+    <path d="M 70,56 Q 76,52 80,53 Q 84,52 90,56 L 97,68 L 91,66 L 86,73 L 80,67 L 74,74 L 69,66 L 63,69 Z" style="fill:#faf6ec;stroke:none"/>
+
+    <!-- Calm cerulean lake -->
+    <rect x="12" y="108" width="136" height="40" style="fill:url(#lakeWash);stroke:none"/>
+
+    <!-- Soft lake ripples -->
+    <rect x="44" y="116" width="72" height="2" rx="1" style="fill:#faf6ec;fill-opacity:0.55;stroke:none"/>
+    <rect x="30" y="123" width="50" height="2" rx="1" style="fill:#4b77ad;fill-opacity:0.32;stroke:none"/>
+    <rect x="74" y="130" width="54" height="2" rx="1" style="fill:#faf6ec;fill-opacity:0.42;stroke:none"/>
+    <rect x="52" y="137" width="44" height="2" rx="1" style="fill:#2e5487;fill-opacity:0.25;stroke:none"/>
+
+    <!-- Subtle Whistler-inspired blossom accent dots -->
+    <circle cx="34" cy="40" r="3" style="fill:#e4bab8;stroke:none"/>
+    <circle cx="42" cy="34" r="2.2" style="fill:#ce8a84;stroke:none"/>
+    <circle cx="28" cy="48" r="2" style="fill:#ce8a84;fill-opacity:0.75;stroke:none"/>
+  </g>
+
+  <!-- Crisp brush-circle framing ring -->
+  <circle cx="80" cy="80" r="66" style="fill:none;stroke:#4b77ad;stroke-width:2.5;stroke-opacity:0.85"/>
+  <circle cx="80" cy="80" r="62" style="fill:none;stroke:#fbf7ee;stroke-width:1.2;stroke-opacity:0.8"/>
+</svg>

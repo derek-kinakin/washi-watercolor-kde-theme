@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>WashiWatercolorConfigDialog</class>
+ <widget class="QWidget" name="WashiWatercolorConfigDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>520</width>
+    <height>220</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Washi Watercolor (Whistler) Settings</string>
+  </property>
+  <layout class="QVBoxLayout">
+   <property name="margin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="KButtonGroup" name="titleAlign">
+     <property name="title">
+      <string>Title &amp;Alignment</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QRadioButton" name="kcfg_titleAlignLeft">
+        <property name="text">
+         <string>Left</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="kcfg_titleAlignCenter">
+        <property name="text">
+         <string>Center</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="kcfg_titleAlignRight">
+        <property name="text">
+         <string>Right</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="kcfg_coloredBorder">
+     <property name="whatsThis">
+      <string>Paint the full window border using the active blue or inactive rosewood titlebar color.</string>
+     </property>
+     <property name="text">
+      <string>Colored window border</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="kcfg_showWhistlerBlocks">
+     <property name="whatsThis">
+      <string>Show the subtle stepped pixel-block motif along the titlebar inspired by Windows Whistler.</string>
+     </property>
+     <property name="text">
+      <string>Show Whistler stepped titlebar blocks</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="kcfg_showDropShadow">
+     <property name="whatsThis">
+      <string>Draw a soft indigo watercolor drop shadow beneath unmaximized windows.</string>
+     </property>
+     <property name="text">
+      <string>Show window drop shadow</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="kcfg_animateButtons">
+     <property name="whatsThis">
+      <string>Smoothly transition button highlights and titlebar color when hovering or switching focus.</string>
+     </property>
+     <property name="text">
+      <string>Animate buttons and focus transitions</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>KButtonGroup</class>
+   <extends>QGroupBox</extends>
+   <header>kbuttongroup.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>kcfg_titleAlignLeft</tabstop>
+  <tabstop>kcfg_titleAlignCenter</tabstop>
+  <tabstop>kcfg_titleAlignRight</tabstop>
+  <tabstop>kcfg_coloredBorder</tabstop>
+  <tabstop>kcfg_showWhistlerBlocks</tabstop>
+  <tabstop>kcfg_showDropShadow</tabstop>
+  <tabstop>kcfg_animateButtons</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

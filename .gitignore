@@ -1,0 +1,7 @@
+inspiration/
+inspirations/
+dist/
+__pycache__/
+*.pyc
+*.kcache
+.DS_Store
