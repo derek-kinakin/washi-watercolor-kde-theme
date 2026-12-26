@@ -13,7 +13,7 @@ menuFont=Open Sans,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 activeFont=Open Sans,10.5,-1,5,600,0,0,0,0,0,0,0,0,0,0,1,Semibold
 
 [kdeglobals][Icons]
-Theme=breeze
+Theme=Gruvbox-Plus-Light
 
 [plasmarc][Theme]
 name=WashiWatercolor

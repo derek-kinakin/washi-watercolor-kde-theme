@@ -158,6 +158,14 @@ apply_theme() {
 
         echo "Applying Splash Screen: org.washiwatercolor.desktop"
         kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.washiwatercolor.desktop
+
+        if [[ -d "${DATA_HOME}/icons/Gruvbox-Plus-Light" || -d "/usr/share/icons/Gruvbox-Plus-Light" ]]; then
+            echo "Applying Icon Theme: Gruvbox-Plus-Light"
+            kwriteconfig6 --file kdeglobals --group Icons --key Theme Gruvbox-Plus-Light
+        else
+            echo "Note: Gruvbox-Plus-Light icon theme is not installed yet; keeping current icon theme."
+            echo "      Install from https://github.com/SylEleuth/gruvbox-plus-icon-pack and run './folders-color-chooser -c gold'."
+        fi
     fi
 
     if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && [[ -f "${WALLPAPER_DST}/contents/images/3840x2160.png" ]]; then

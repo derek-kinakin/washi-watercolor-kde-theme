@@ -33,6 +33,9 @@ A complete custom desktop theme suite for **KDE Plasma 6.8** combining:
 - Small: `Open Sans 9pt`
 - Window title: `Open Sans Semibold 10.5pt`
 
+**Standard Icon Theme Pairing:**
+- `Gruvbox-Plus-Light` with **`gold`** folder color from [SylEleuth/gruvbox-plus-icon-pack](https://github.com/SylEleuth/gruvbox-plus-icon-pack) (set in Global Theme `defaults` and applied by `install.sh --apply` when installed).
+
 ---
 
 ## Structure
@@ -110,6 +113,14 @@ Installs to:
 ./scripts/install.sh --apply
 ```
 Once installed, **Washi Watercolor** also appears as a single entry under **System Settings → Colors & Themes → Global Theme**.
+
+### Setup on another machine
+1. Install KDE Plasma 6 (Aurorae), Kvantum for Qt 6, and (optionally) **Open Sans** / **Source Code Pro** fonts.
+2. Install **Gruvbox-Plus-Light** from [SylEleuth/gruvbox-plus-icon-pack](https://github.com/SylEleuth/gruvbox-plus-icon-pack) and switch its folder color to `gold`:
+   ```bash
+   ./folders-color-chooser -c gold
+   ```
+3. Clone this repository and run `./scripts/install.sh --apply`.
 
 ### Preview widgets in Kvantum Preview
 ```bash
