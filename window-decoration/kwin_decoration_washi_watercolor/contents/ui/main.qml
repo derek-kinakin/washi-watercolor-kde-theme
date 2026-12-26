@@ -26,9 +26,87 @@ Decoration {
     property int titleAlignment: Text.AlignLeft
     property bool coloredBorder: true
     property bool showWhistlerBlocks: true
+    property string motifMode: "whistler"
     property bool showDropShadow: true
     property bool animateButtons: true
     property int animationDuration: 0
+
+    readonly property bool isSakuraMode: root.motifMode === "sakuraTrue" || root.motifMode === "sakuraTonal"
+
+    // Round-4 Option B (descending sakura branch with left fork, 5 blossoms, 10 isolated left-side petals)
+    readonly property var sakuraSplitCols: [10, 11, 13, 14, 16, 17, 19, 20, 22, 23]
+    readonly property var sakuraRows: [
+        "..f.......kK....................",
+        "......p....kKb...b..............",
+        "...s......bcrKKKrcr.............",
+        "p..........r..kK.b..............",
+        "....f..b....kk.kK...............",
+        "......rcbkkk..b.kKk....b........",
+        "..s....r.....bcr.kKkkkrcb.......",
+        ".....p....f...r...kKk..r........",
+        "..p.................kK..........",
+        "........s.............kKK......."
+    ]
+    property var sakuraTiles: []
+
+    function buildSakuraTiles() {
+        var tiles = [];
+        for (var r = 0; r < root.sakuraRows.length; r++) {
+            var line = root.sakuraRows[r];
+            for (var c = 0; c < line.length; c++) {
+                var ch = line.charAt(c);
+                if (ch !== "." && ch !== " ") {
+                    tiles.push({ row: r, col: c, ch: ch });
+                }
+            }
+        }
+        return tiles;
+    }
+
+    function sakuraTileColor(ch) {
+        if (root.motifMode === "sakuraTrue") {
+            if (decoration.client.active) {
+                switch (ch) {
+                case "K": return Qt.rgba(0x44 / 255, 0x2e / 255, 0x2e / 255, 0.94);
+                case "k": return Qt.rgba(0x64 / 255, 0x45 / 255, 0x42 / 255, 0.90);
+                case "c": return Qt.rgba(0xc9 / 255, 0x6d / 255, 0x80 / 255, 0.96);
+                case "r": return Qt.rgba(0xe7 / 255, 0xa3 / 255, 0xb2 / 255, 0.96);
+                case "b": return Qt.rgba(0xf5 / 255, 0xcf / 255, 0xd7 / 255, 0.96);
+                case "p": return Qt.rgba(0xfa / 255, 0xf0 / 255, 0xee / 255, 0.94);
+                case "s": return Qt.rgba(0xf5 / 255, 0xcf / 255, 0xd7 / 255, 0.68);
+                case "f": return Qt.rgba(0xf5 / 255, 0xcf / 255, 0xd7 / 255, 0.38);
+                }
+            } else {
+                switch (ch) {
+                case "K": return Qt.rgba(0x47 / 255, 0x2b / 255, 0x2d / 255, 0.94);
+                case "k": return Qt.rgba(0x62 / 255, 0x3f / 255, 0x40 / 255, 0.90);
+                case "c": return Qt.rgba(0xa8 / 255, 0x48 / 255, 0x58 / 255, 0.96);
+                case "r": return Qt.rgba(0xf6 / 255, 0xd7 / 255, 0xdc / 255, 0.96);
+                case "b": return Qt.rgba(0xfa / 255, 0xf0 / 255, 0xee / 255, 0.98);
+                case "p": return Qt.rgba(0xfa / 255, 0xf0 / 255, 0xee / 255, 0.96);
+                case "s": return Qt.rgba(0xf6 / 255, 0xd7 / 255, 0xdc / 255, 0.72);
+                case "f": return Qt.rgba(0xf6 / 255, 0xd7 / 255, 0xdc / 255, 0.42);
+                }
+            }
+        }
+        // B2: Tonal Watercolor Palette (dynamically matches active blue / inactive rosewood)
+        var base = root.titleBarColor;
+        var barkDark = Qt.darker(base, 1.55);
+        var barkMid = Qt.darker(base, 1.25);
+        var petalMid = Qt.tint(root.titleBarBlendColor, Qt.rgba(0.984, 0.969, 0.933, 0.45));
+        var petalSoft = Qt.tint(root.titleBarBlendColor, Qt.rgba(0.984, 0.969, 0.933, 0.65));
+        switch (ch) {
+        case "K": return Qt.rgba(barkDark.r, barkDark.g, barkDark.b, 0.94);
+        case "k": return Qt.rgba(barkMid.r, barkMid.g, barkMid.b, 0.86);
+        case "c": return Qt.rgba(base.r, base.g, base.b, 0.94);
+        case "r": return Qt.rgba(petalMid.r, petalMid.g, petalMid.b, 0.94);
+        case "b": return Qt.rgba(0xfa / 255, 0xf6 / 255, 0xec / 255, 0.94);
+        case "p": return Qt.rgba(0xfa / 255, 0xf6 / 255, 0xec / 255, 0.94);
+        case "s": return Qt.rgba(petalSoft.r, petalSoft.g, petalSoft.b, 0.68);
+        case "f": return Qt.rgba(petalSoft.r, petalSoft.g, petalSoft.b, 0.38);
+        }
+        return "transparent";
+    }
 
     property color titleBarColor: options.titleBarColor
     property color titleBarBlendColor: options.titleBarBlendColor
@@ -135,6 +213,15 @@ Decoration {
         }
         root.coloredBorder = decoration.readConfig("coloredBorder", true);
         root.showWhistlerBlocks = decoration.readConfig("showWhistlerBlocks", true);
+        var useSakuraTrue = decoration.readConfig("motifSakuraTrue", false);
+        var useSakuraTonal = decoration.readConfig("motifSakuraTonal", false);
+        if (useSakuraTrue) {
+            root.motifMode = "sakuraTrue";
+        } else if (useSakuraTonal) {
+            root.motifMode = "sakuraTonal";
+        } else {
+            root.motifMode = "whistler";
+        }
         root.showDropShadow = decoration.readConfig("showDropShadow", true);
         root.animateButtons = decoration.readConfig("animateButtons", true);
         root.animationDuration = (decoration.animationsSupported && root.animateButtons) ? 120 : 0;
@@ -263,6 +350,8 @@ Decoration {
             readonly property real splitX: whistlerBlocks.visible
                 ? (whistlerBlocks.x + whistlerBlocks.width * 0.5)
                 : (topBar.width * 0.65)
+            readonly property real sakuraCellW: Math.max(2.5, topBar.height / 10.0)
+            readonly property int sakuraWidth: Math.round(32 * topBar.sakuraCellW)
             height: decoration.client.maximized ? maximizedHeight : normalHeight
             anchors {
                 left: parent.left
@@ -275,11 +364,11 @@ Decoration {
             color: root.titleLeftStart
             clip: true
 
-            // Left titlebar zone (lighter wash on the left)
+            // Left titlebar zone (lighter wash; full width beneath stepped sakura right zones)
             Rectangle {
                 id: titleLeftZone
                 x: 0
-                width: Math.max(0, topBar.splitX)
+                width: sakuraMosaic.visible ? parent.width : Math.max(0, topBar.splitX)
                 anchors {
                     top: parent.top
                     bottom: parent.bottom
@@ -297,9 +386,10 @@ Decoration {
                 }
             }
 
-            // Right titlebar zone (darker wash behind the right caption buttons)
+            // Right titlebar zone for Whistler mode or narrow/hidden-motif fallback
             Rectangle {
                 id: titleRightZone
+                visible: !sakuraMosaic.visible
                 x: topBar.splitX
                 width: Math.max(0, parent.width - topBar.splitX)
                 anchors {
@@ -319,10 +409,76 @@ Decoration {
                 }
             }
 
+            // Stepped branch-as-divider right titlebar zones for Sakura B1/B2 (zero horizontal banding)
+            Item {
+                id: sakuraRightZones
+                anchors.fill: parent
+                visible: sakuraMosaic.visible
+
+                Repeater {
+                    model: root.sakuraSplitCols
+                    delegate: Item {
+                        readonly property int rowTop: Math.round(index * sakuraRightZones.height / 10)
+                        readonly property int rowBot: Math.round((index + 1) * sakuraRightZones.height / 10)
+                        x: sakuraMosaic.x + Math.round(modelData * topBar.sakuraCellW)
+                        y: rowTop
+                        width: Math.max(0, topBar.width - x)
+                        height: Math.max(1, rowBot - rowTop)
+                        clip: true
+
+                        Rectangle {
+                            x: sakuraMosaic.x - parent.x
+                            y: 0
+                            width: Math.max(1, topBar.width - sakuraMosaic.x)
+                            height: parent.height
+                            gradient: Gradient {
+                                orientation: Gradient.Horizontal
+                                GradientStop {
+                                    position: 0.0
+                                    color: root.titleRightStart
+                                }
+                                GradientStop {
+                                    position: 1.0
+                                    color: root.titleRightEnd
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Round-4 Option B sakura pixel-art branch (10x32, 5 blossoms, 10 left-side petals)
+            Item {
+                id: sakuraMosaic
+                visible: root.showWhistlerBlocks && root.isSakuraMode && topBar.width > 240
+                width: topBar.sakuraWidth
+                anchors {
+                    top: parent.top
+                    bottom: parent.bottom
+                    right: parent.right
+                    rightMargin: Math.max(rightButtonGroup.width + 16, Math.round(topBar.width * 0.14))
+                }
+
+                Repeater {
+                    model: root.sakuraTiles
+                    delegate: Rectangle {
+                        readonly property int cellX: Math.round(modelData.col * topBar.sakuraCellW)
+                        readonly property int cellXNext: Math.round((modelData.col + 1) * topBar.sakuraCellW)
+                        readonly property int cellY: Math.round(modelData.row * sakuraMosaic.height / 10)
+                        readonly property int cellYNext: Math.round((modelData.row + 1) * sakuraMosaic.height / 10)
+                        x: cellX
+                        y: cellY
+                        width: Math.max(1, cellXNext - cellX)
+                        height: Math.max(1, cellYNext - cellY)
+                        color: root.sakuraTileColor(modelData.ch)
+                    }
+                }
+            }
+
             // Full-height Windows Whistler watercolor pixel-grid divider across the seam
             Item {
                 id: whistlerBlocks
-                visible: root.showWhistlerBlocks && topBar.width > 200
+                visible: root.showWhistlerBlocks && !root.isSakuraMode && topBar.width > 200
                 width: topBar.mosaicWidth
                 anchors {
                     top: parent.top
@@ -727,6 +883,7 @@ Decoration {
     }
 
     Component.onCompleted: {
+        root.sakuraTiles = root.buildSakuraTiles();
         readBorderSize();
         readConfig();
         updatePadding();

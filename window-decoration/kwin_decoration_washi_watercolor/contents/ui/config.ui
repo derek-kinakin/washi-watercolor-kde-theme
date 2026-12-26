@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>520</width>
-    <height>220</height>
+    <height>310</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -58,12 +58,42 @@
     </widget>
    </item>
    <item>
+    <widget class="KButtonGroup" name="titlebarMotif">
+     <property name="title">
+      <string>Titlebar Transition &amp;Motif</string>
+     </property>
+     <layout class="QVBoxLayout" name="motifLayout">
+      <item>
+       <widget class="QRadioButton" name="kcfg_motifWhistler">
+        <property name="text">
+         <string>Whistler Watercolor Scatter</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="kcfg_motifSakuraTrue">
+        <property name="text">
+         <string>Sakura Branch (True Sakura &amp; Umber — B1)</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="kcfg_motifSakuraTonal">
+        <property name="text">
+         <string>Sakura Branch (Tonal Watercolor — B2)</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QCheckBox" name="kcfg_showWhistlerBlocks">
      <property name="whatsThis">
-      <string>Show the subtle stepped pixel-block motif along the titlebar inspired by Windows Whistler.</string>
+      <string>Show the pixelated transition motif separating the light and dark regions of the titlebar.</string>
      </property>
      <property name="text">
-      <string>Show Whistler stepped titlebar blocks</string>
+      <string>Show titlebar transition motif</string>
      </property>
     </widget>
    </item>
@@ -102,6 +132,9 @@
   <tabstop>kcfg_titleAlignCenter</tabstop>
   <tabstop>kcfg_titleAlignRight</tabstop>
   <tabstop>kcfg_coloredBorder</tabstop>
+  <tabstop>kcfg_motifWhistler</tabstop>
+  <tabstop>kcfg_motifSakuraTrue</tabstop>
+  <tabstop>kcfg_motifSakuraTonal</tabstop>
   <tabstop>kcfg_showWhistlerBlocks</tabstop>
   <tabstop>kcfg_showDropShadow</tabstop>
   <tabstop>kcfg_animateButtons</tabstop>
