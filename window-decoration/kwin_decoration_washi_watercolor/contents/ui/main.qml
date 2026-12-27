@@ -33,19 +33,29 @@ Decoration {
 
     readonly property bool isSakuraMode: root.motifMode === "sakuraTrue" || root.motifMode === "sakuraTonal"
 
-    // Round-4 Option B (descending sakura branch with left fork, 5 blossoms, 10 isolated left-side petals)
-    readonly property var sakuraSplitCols: [10, 11, 13, 14, 16, 17, 19, 20, 22, 23]
+    // Updated sakura branch layout (20x64 sub-grid: 6 blossoms, thickened branch & root flare, left-side floating petals)
+    readonly property var sakuraSplitCols: [22, 22, 25, 25, 28, 28, 30, 30, 32, 32, 34, 34, 36, 36, 38, 38, 39, 39, 40, 40]
     readonly property var sakuraRows: [
-        "..f.......kK....................",
-        "......p....kKb...b..............",
-        "...s......bcrKKKrcr.............",
-        "p..........r..kK.b..............",
-        "....f..b....kk.kK...............",
-        "......rcbkkk..b.kKk....b........",
-        "..s....r.....bcr.kKkkkrcb.......",
-        ".....p....f...r...kKk..r........",
-        "..p.................kK..........",
-        "........s.............kKK......."
+        "....ff..............kkKK........................................",
+        "....ff..............kkKK........................................",
+        "............pp........kkKKbb......bb............................",
+        "............pp........bbKKbb......bb............................",
+        "......ss............bbccrrKKKKKKrrccrr..........................",
+        "......ss............bbccrrKKKKKKrrccrr..........................",
+        "pp....................rr....kkKK..bb............................",
+        "pp....................rr...kkkKK..bb............................",
+        "........ff....bb........kkkkkkkkKK..............................",
+        "........ff....bb.......kkkkkk.kkKK..............................",
+        "............rrccbbkkkkkkk...bbkkkkKKkk........bb................",
+        "............rrccbbkkkkkk....bbkk.kKKkk........bb................",
+        "....ss......kkrr..........bbccrr..kkKKkkkkkkrrccbb..............",
+        "....ss....kkkkrr..........bbccrr..kkKKkkkkkkrrccbb..............",
+        "..........kk........ff....kkrr......kkKKkk....rr................",
+        "..........pp........ffbb..kkrr......kkKKkk....rr................",
+        "..........pp........frbbrkkk.........kkKKKKK....................",
+        "....pp..............bbccbbkk.........kkKKKKK....................",
+        "....pp..............krbbr...........kkkkkkkKK...................",
+        "................ss..kkbb............kkkkkkkKKkkKKK.............."
     ]
     property var sakuraTiles: []
 
@@ -53,10 +63,17 @@ Decoration {
         var tiles = [];
         for (var r = 0; r < root.sakuraRows.length; r++) {
             var line = root.sakuraRows[r];
-            for (var c = 0; c < line.length; c++) {
+            var c = 0;
+            while (c < line.length) {
                 var ch = line.charAt(c);
                 if (ch !== "." && ch !== " ") {
-                    tiles.push({ row: r, col: c, ch: ch });
+                    var start = c;
+                    while (c < line.length && line.charAt(c) === ch) {
+                        c++;
+                    }
+                    tiles.push({ row: r, col: start, span: c - start, ch: ch });
+                } else {
+                    c++;
                 }
             }
         }
@@ -350,8 +367,10 @@ Decoration {
             readonly property real splitX: whistlerBlocks.visible
                 ? (whistlerBlocks.x + whistlerBlocks.width * 0.5)
                 : (topBar.width * 0.65)
-            readonly property real sakuraCellW: Math.max(2.5, topBar.height / 10.0)
-            readonly property int sakuraWidth: Math.round(32 * topBar.sakuraCellW)
+            readonly property int sakuraRowCount: root.sakuraRows.length
+            readonly property int sakuraColCount: root.sakuraRows.length > 0 ? root.sakuraRows[0].length : 64
+            readonly property real sakuraCellW: Math.max(1.25, topBar.height / topBar.sakuraRowCount)
+            readonly property int sakuraWidth: Math.round(topBar.sakuraColCount * topBar.sakuraCellW)
             height: decoration.client.maximized ? maximizedHeight : normalHeight
             anchors {
                 left: parent.left
@@ -418,8 +437,8 @@ Decoration {
                 Repeater {
                     model: root.sakuraSplitCols
                     delegate: Item {
-                        readonly property int rowTop: Math.round(index * sakuraRightZones.height / 10)
-                        readonly property int rowBot: Math.round((index + 1) * sakuraRightZones.height / 10)
+                        readonly property int rowTop: Math.round(index * sakuraRightZones.height / topBar.sakuraRowCount)
+                        readonly property int rowBot: Math.round((index + 1) * sakuraRightZones.height / topBar.sakuraRowCount)
                         x: sakuraMosaic.x + Math.round(modelData * topBar.sakuraCellW)
                         y: rowTop
                         width: Math.max(0, topBar.width - x)
@@ -447,7 +466,7 @@ Decoration {
                 }
             }
 
-            // Round-4 Option B sakura pixel-art branch (10x32, 5 blossoms, 10 left-side petals)
+            // Updated sakura pixel-art branch (20x64 sub-grid, 6 blossoms, left-side petals)
             Item {
                 id: sakuraMosaic
                 visible: root.showWhistlerBlocks && root.isSakuraMode && topBar.width > 240
@@ -463,9 +482,9 @@ Decoration {
                     model: root.sakuraTiles
                     delegate: Rectangle {
                         readonly property int cellX: Math.round(modelData.col * topBar.sakuraCellW)
-                        readonly property int cellXNext: Math.round((modelData.col + 1) * topBar.sakuraCellW)
-                        readonly property int cellY: Math.round(modelData.row * sakuraMosaic.height / 10)
-                        readonly property int cellYNext: Math.round((modelData.row + 1) * sakuraMosaic.height / 10)
+                        readonly property int cellXNext: Math.round((modelData.col + modelData.span) * topBar.sakuraCellW)
+                        readonly property int cellY: Math.round(modelData.row * sakuraMosaic.height / topBar.sakuraRowCount)
+                        readonly property int cellYNext: Math.round((modelData.row + 1) * sakuraMosaic.height / topBar.sakuraRowCount)
                         x: cellX
                         y: cellY
                         width: Math.max(1, cellXNext - cellX)
