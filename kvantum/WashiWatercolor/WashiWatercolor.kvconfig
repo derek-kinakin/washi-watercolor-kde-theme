@@ -69,12 +69,13 @@ text.color=#2B3245
 window.text.color=#2B3245
 button.text.color=#2B3245
 disabled.text.color=#8E848C
-tooltip.text.color=#FAF6EC
+tooltip.text.color=#2B3245
 highlight.text.color=#FAF6EC
 link.color=#33669E
 link.visited.color=#7E557B
 progress.indicator.text.color=#FAF6EC
 
+tooltip.base.color=#FAF5E8
 [Hacks]
 transparent_ktitle_label=true
 transparent_dolphin_view=false
@@ -441,13 +442,14 @@ text.shadow=0
 
 [ToolTip]
 inherits=GenericFrame
-frame.top=3
-frame.bottom=3
-frame.left=3
-frame.right=3
+frame.top=4
+frame.bottom=4
+frame.left=4
+frame.right=4
 interior=true
 text.shadow=0
 text.margin=0
+text.normal.color=#2B3245
 interior.element=tooltip
 frame.element=tooltip
 frame.expansion=0

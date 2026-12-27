@@ -178,6 +178,20 @@ SECTION_OVERRIDES = {
         "frame.right=4",
         "frame.expansion=0",
     ],
+    "ToolTip": [
+        "inherits=GenericFrame",
+        "frame.top=4",
+        "frame.bottom=4",
+        "frame.left=4",
+        "frame.right=4",
+        "interior=true",
+        "text.shadow=0",
+        "text.margin=0",
+        "text.normal.color=#2B3245",
+        "interior.element=tooltip",
+        "frame.element=tooltip",
+        "frame.expansion=0",
+    ],
 }
 
 GENERAL_COLORS = {
@@ -195,7 +209,8 @@ GENERAL_COLORS = {
     "window.text.color": "#2B3245",
     "button.text.color": "#2B3245",
     "disabled.text.color": "#8E848C",
-    "tooltip.text.color": "#FAF6EC",
+    "tooltip.base.color": "#FAF5E8",
+    "tooltip.text.color": "#2B3245",
     "highlight.text.color": "#FAF6EC",
     "link.color": "#33669E",
     "link.visited.color": "#7E557B",
@@ -427,8 +442,298 @@ def _restyle_itemview_toggled(root: ET.Element) -> None:
     print("Restyled itemview-toggled highlight to Pale Fuji Sky Wash")
 
 
+def _svg_path(parent: ET.Element, d: str, style: str) -> None:
+    ET.SubElement(parent, f"{{{SVG_NS}}}path", {"d": d, "style": style})
+
+
+def _add_tooltip_corner_frame(parent: ET.Element, cx: int, cy: int, which: str) -> None:
+    """Draw a 4x4 rounded (r=3) warm-cream tooltip corner frame using filled paths only.
+
+    Using stroke-free filled paths guarantees QSvgRenderer::boundsOnElement() returns
+    exact integer slice dimensions without QtSvg inflating bounds by stroke-width/2.
+    """
+    fill = "#faf5e8"
+    border = "#9c8e80"
+    hi = "#fbf7ee"
+    sh = "#c5b9a7"
+    s2 = 0.70710678  # sqrt(2)/2
+
+    if which == "tl":
+        fill_d = f"M {cx + 3},{cy} H {cx + 4} V {cy + 4} H {cx} V {cy + 3} A 3,3 0 0 1 {cx + 3},{cy} Z"
+        border_d = (
+            f"M {cx + 3},{cy} H {cx + 4} V {cy + 1} H {cx + 3}"
+            f" A 2,2 0 0 0 {cx + 1},{cy + 3} V {cy + 4} H {cx} V {cy + 3}"
+            f" A 3,3 0 0 1 {cx + 3},{cy} Z"
+        )
+        bevel_parts = [
+            (
+                f"M {cx + 3},{cy + 1} H {cx + 4} V {cy + 2} H {cx + 3}"
+                f" A 1,1 0 0 0 {cx + 2},{cy + 3} V {cy + 4} H {cx + 1} V {cy + 3}"
+                f" A 2,2 0 0 1 {cx + 3},{cy + 1} Z",
+                hi,
+                "0.85",
+            ),
+        ]
+    elif which == "tr":
+        ox, oy = cx + 1 + 2 * s2, cy + 3 - 2 * s2
+        ix, iy = cx + 1 + s2, cy + 3 - s2
+        fill_d = f"M {cx},{cy} H {cx + 1} A 3,3 0 0 1 {cx + 4},{cy + 3} V {cy + 4} H {cx} Z"
+        border_d = (
+            f"M {cx},{cy} H {cx + 1} A 3,3 0 0 1 {cx + 4},{cy + 3} V {cy + 4}"
+            f" H {cx + 3} V {cy + 3} A 2,2 0 0 0 {cx + 1},{cy + 1} H {cx} Z"
+        )
+        bevel_parts = [
+            (
+                f"M {cx},{cy + 1} H {cx + 1} A 2,2 0 0 1 {ox:.4f},{oy:.4f}"
+                f" L {ix:.4f},{iy:.4f} A 1,1 0 0 0 {cx + 1},{cy + 2} H {cx} Z",
+                hi,
+                "0.85",
+            ),
+            (
+                f"M {ox:.4f},{oy:.4f} A 2,2 0 0 1 {cx + 3},{cy + 3} V {cy + 4}"
+                f" H {cx + 2} V {cy + 3} A 1,1 0 0 0 {ix:.4f},{iy:.4f} Z",
+                sh,
+                "0.65",
+            ),
+        ]
+    elif which == "bl":
+        ox, oy = cx + 3 - 2 * s2, cy + 1 + 2 * s2
+        ix, iy = cx + 3 - s2, cy + 1 + s2
+        fill_d = f"M {cx},{cy} H {cx + 4} V {cy + 4} H {cx + 3} A 3,3 0 0 1 {cx},{cy + 1} Z"
+        border_d = (
+            f"M {cx},{cy} H {cx + 1} V {cy + 1} A 2,2 0 0 0 {cx + 3},{cy + 3}"
+            f" H {cx + 4} V {cy + 4} H {cx + 3} A 3,3 0 0 1 {cx},{cy + 1} Z"
+        )
+        bevel_parts = [
+            (
+                f"M {cx + 1},{cy} H {cx + 2} V {cy + 1} A 1,1 0 0 0 {ix:.4f},{iy:.4f}"
+                f" L {ox:.4f},{oy:.4f} A 2,2 0 0 1 {cx + 1},{cy + 1} Z",
+                hi,
+                "0.85",
+            ),
+            (
+                f"M {ox:.4f},{oy:.4f} A 2,2 0 0 0 {cx + 3},{cy + 3} H {cx + 4}"
+                f" V {cy + 2} H {cx + 3} A 1,1 0 0 1 {ix:.4f},{iy:.4f} Z",
+                sh,
+                "0.65",
+            ),
+        ]
+    else:
+        fill_d = f"M {cx},{cy} H {cx + 4} V {cy + 1} A 3,3 0 0 1 {cx + 1},{cy + 4} H {cx} Z"
+        border_d = (
+            f"M {cx + 3},{cy} H {cx + 4} V {cy + 1} A 3,3 0 0 1 {cx + 1},{cy + 4}"
+            f" H {cx} V {cy + 3} H {cx + 1} A 2,2 0 0 0 {cx + 3},{cy + 1} Z"
+        )
+        bevel_parts = [
+            (
+                f"M {cx + 2},{cy} H {cx + 3} V {cy + 1} A 2,2 0 0 1 {cx + 1},{cy + 3}"
+                f" H {cx} V {cy + 2} H {cx + 1} A 1,1 0 0 0 {cx + 2},{cy + 1} Z",
+                sh,
+                "0.65",
+            ),
+        ]
+
+    _svg_path(parent, fill_d, f"fill:{fill};stroke:none")
+    for bd, bcol, bop in bevel_parts:
+        _svg_path(parent, bd, f"fill:{bcol};fill-opacity:{bop};stroke:none")
+    _svg_path(parent, border_d, f"fill:{border};stroke:none")
+
+
+def _add_tooltip_widgets(root: ET.Element) -> None:
+    """Add all 21 Kvantum warm-cream tooltip elements (9-patch + shadows + hints)."""
+    defs = root.find(f"{{{SVG_NS}}}defs")
+    if defs is None:
+        raise ValueError("Missing <defs> element in SVG")
+
+    fill = "#faf5e8"
+    border = "#9c8e80"
+    hi = "#fbf7ee"
+    sh = "#c5b9a7"
+    shadow_ink = "#232b3d"
+
+    f = 4
+    inner = 32
+    r = 3
+
+    # 1. tooltip-normal* 9-patch at (24, 1340)
+    nx, ny = 24, 1340
+    nrx = nx + f + inner
+    nby = ny + f + inner
+
+    tt_group = ET.SubElement(root, f"{{{SVG_NS}}}g", {"id": "washi-tooltip-widgets"})
+
+    ET.SubElement(
+        tt_group,
+        f"{{{SVG_NS}}}rect",
+        {
+            "id": "tooltip-normal",
+            "x": str(nx + f),
+            "y": str(ny + f),
+            "width": str(inner),
+            "height": str(inner),
+            "style": f"fill:{fill};stroke:none",
+        },
+    )
+
+    g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": "tooltip-normal-top"})
+    _svg_rect(g, nx + f, ny, inner, f, fill)
+    _svg_rect(g, nx + f, ny, inner, 1, border)
+    _svg_rect(g, nx + f, ny + 1, inner, 1, hi, "fill-opacity:0.85")
+
+    g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": "tooltip-normal-bottom"})
+    _svg_rect(g, nx + f, nby, inner, f, fill)
+    _svg_rect(g, nx + f, nby + 2, inner, 1, sh, "fill-opacity:0.65")
+    _svg_rect(g, nx + f, nby + 3, inner, 1, border)
+
+    g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": "tooltip-normal-left"})
+    _svg_rect(g, nx, ny + f, f, inner, fill)
+    _svg_rect(g, nx, ny + f, 1, inner, border)
+    _svg_rect(g, nx + 1, ny + f, 1, inner, hi, "fill-opacity:0.85")
+
+    g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": "tooltip-normal-right"})
+    _svg_rect(g, nrx, ny + f, f, inner, fill)
+    _svg_rect(g, nrx + 2, ny + f, 1, inner, sh, "fill-opacity:0.65")
+    _svg_rect(g, nrx + 3, ny + f, 1, inner, border)
+
+    for which, cx, cy in [
+        ("tl", nx, ny),
+        ("tr", nrx, ny),
+        ("bl", nx, nby),
+        ("br", nrx, nby),
+    ]:
+        suffix = {"tl": "topleft", "tr": "topright", "bl": "bottomleft", "br": "bottomright"}[which]
+        g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": f"tooltip-normal-{suffix}"})
+        _svg_rect(g, cx, cy, f, f, fill, "fill-opacity:0")
+        _add_tooltip_corner_frame(g, cx, cy, which)
+
+    # 2. tooltip-shadow-* slices at (120, 1336) with st=4, sl=6, sr=6, sb=6
+    st, sl, sr, sb = 4, 6, 6, 6
+    sx, sy = 120, 1336
+    fx0 = sx + sl
+    fx1 = fx0 + f
+    fx2 = fx1 + inner
+    fx3 = fx2 + f
+    fx4 = fx3 + sr
+    fy0 = sy + st
+    fy1 = fy0 + f
+    fy2 = fy1 + inner
+    fy3 = fy2 + f
+    fy4 = fy3 + sb
+
+    def _add_lin_grad(gid: str, x1: float, y1: float, x2: float, y2: float, peak_alpha: float) -> None:
+        lg = ET.SubElement(
+            defs,
+            f"{{{SVG_NS}}}linearGradient",
+            {
+                "id": gid,
+                "gradientUnits": "userSpaceOnUse",
+                "x1": f"{x1:g}",
+                "y1": f"{y1:g}",
+                "x2": f"{x2:g}",
+                "y2": f"{y2:g}",
+            },
+        )
+        ET.SubElement(lg, f"{{{SVG_NS}}}stop", {"offset": "0", "style": f"stop-color:{shadow_ink};stop-opacity:{peak_alpha:g}"})
+        ET.SubElement(lg, f"{{{SVG_NS}}}stop", {"offset": "0.5", "style": f"stop-color:{shadow_ink};stop-opacity:{peak_alpha * 0.35:g}"})
+        ET.SubElement(lg, f"{{{SVG_NS}}}stop", {"offset": "1", "style": f"stop-color:{shadow_ink};stop-opacity:0"})
+
+    def _add_rad_grad(gid: str, cx: float, cy: float, rx: float, ry: float, peak_alpha: float) -> None:
+        inner_offset = r / max(rx, ry) if rx == ry else r / rx
+        attrs: dict[str, str] = {
+            "id": gid,
+            "gradientUnits": "userSpaceOnUse",
+            "cx": "0",
+            "cy": "0",
+            "r": "1",
+            "gradientTransform": f"translate({cx:g},{cy:g}) scale({rx:g},{ry:g})",
+        }
+        rg = ET.SubElement(defs, f"{{{SVG_NS}}}radialGradient", attrs)
+        ET.SubElement(rg, f"{{{SVG_NS}}}stop", {"offset": "0", "style": f"stop-color:{shadow_ink};stop-opacity:{peak_alpha:g}"})
+        ET.SubElement(rg, f"{{{SVG_NS}}}stop", {"offset": f"{inner_offset:.4f}", "style": f"stop-color:{shadow_ink};stop-opacity:{peak_alpha:g}"})
+        mid_offset = inner_offset + (1.0 - inner_offset) * 0.5
+        ET.SubElement(rg, f"{{{SVG_NS}}}stop", {"offset": f"{mid_offset:.4f}", "style": f"stop-color:{shadow_ink};stop-opacity:{peak_alpha * 0.35:g}"})
+        ET.SubElement(rg, f"{{{SVG_NS}}}stop", {"offset": "1", "style": f"stop-color:{shadow_ink};stop-opacity:0"})
+
+    _add_lin_grad("washiTooltipShadowTop", fx1, fy0, fx1, sy, 0.16)
+    _add_lin_grad("washiTooltipShadowBottom", fx1, fy3, fx1, fy4, 0.28)
+    _add_lin_grad("washiTooltipShadowLeft", fx0, fy1, sx, fy1, 0.20)
+    _add_lin_grad("washiTooltipShadowRight", fx3, fy1, fx4, fy1, 0.22)
+
+    _add_rad_grad("washiTooltipShadowTL", fx0 + r, fy0 + r, r + sl, r + st, 0.18)
+    _add_rad_grad("washiTooltipShadowTR", fx3 - r, fy0 + r, r + sr, r + st, 0.19)
+    _add_rad_grad("washiTooltipShadowBL", fx0 + r, fy3 - r, r + sl, r + sb, 0.24)
+    _add_rad_grad("washiTooltipShadowBR", fx3 - r, fy3 - r, r + sr, r + sb, 0.26)
+
+    # Top shadow+frame (32 x 8)
+    g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": "tooltip-shadow-top"})
+    _svg_rect(g, fx1, sy, inner, st + f, fill, "fill-opacity:0")
+    _svg_rect(g, fx1, sy, inner, st, "url(#washiTooltipShadowTop)")
+    _svg_rect(g, fx1, fy0, inner, f, fill)
+    _svg_rect(g, fx1, fy0, inner, 1, border)
+    _svg_rect(g, fx1, fy0 + 1, inner, 1, hi, "fill-opacity:0.85")
+
+    # Bottom frame+shadow (32 x 10)
+    g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": "tooltip-shadow-bottom"})
+    _svg_rect(g, fx1, fy2, inner, f + sb, fill, "fill-opacity:0")
+    _svg_rect(g, fx1, fy3, inner, sb, "url(#washiTooltipShadowBottom)")
+    _svg_rect(g, fx1, fy2, inner, f, fill)
+    _svg_rect(g, fx1, fy2 + 2, inner, 1, sh, "fill-opacity:0.65")
+    _svg_rect(g, fx1, fy2 + 3, inner, 1, border)
+
+    # Left shadow+frame (10 x 32)
+    g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": "tooltip-shadow-left"})
+    _svg_rect(g, sx, fy1, sl + f, inner, fill, "fill-opacity:0")
+    _svg_rect(g, sx, fy1, sl, inner, "url(#washiTooltipShadowLeft)")
+    _svg_rect(g, fx0, fy1, f, inner, fill)
+    _svg_rect(g, fx0, fy1, 1, inner, border)
+    _svg_rect(g, fx0 + 1, fy1, 1, inner, hi, "fill-opacity:0.85")
+
+    # Right frame+shadow (10 x 32)
+    g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": "tooltip-shadow-right"})
+    _svg_rect(g, fx2, fy1, f + sr, inner, fill, "fill-opacity:0")
+    _svg_rect(g, fx3, fy1, sr, inner, "url(#washiTooltipShadowRight)")
+    _svg_rect(g, fx2, fy1, f, inner, fill)
+    _svg_rect(g, fx2 + 2, fy1, 1, inner, sh, "fill-opacity:0.65")
+    _svg_rect(g, fx2 + 3, fy1, 1, inner, border)
+
+    # Corner shadow+frame slices
+    corner_specs = [
+        ("tl", "topleft", sx, sy, sl + f, st + f, fx0, fy0, "url(#washiTooltipShadowTL)"),
+        ("tr", "topright", fx2, sy, f + sr, st + f, fx2, fy0, "url(#washiTooltipShadowTR)"),
+        ("bl", "bottomleft", sx, fy2, sl + f, f + sb, fx0, fy2, "url(#washiTooltipShadowBL)"),
+        ("br", "bottomright", fx2, fy2, f + sr, f + sb, fx2, fy2, "url(#washiTooltipShadowBR)"),
+    ]
+    for which, suffix, gx, gy, gw, gh, cx, cy, grad in corner_specs:
+        g = ET.SubElement(tt_group, f"{{{SVG_NS}}}g", {"id": f"tooltip-shadow-{suffix}"})
+        _svg_rect(g, gx, gy, gw, gh, fill, "fill-opacity:0")
+        _svg_rect(g, gx, gy, gw, gh, grad)
+        _add_tooltip_corner_frame(g, cx, cy, which)
+
+    # 3. 4 unrotated Kvantum shadow hint markers (#b74aff)
+    for hid, hx, hy, hw, hh in [
+        ("tooltip-shadow-hint-top", 200, 1340, 2, st),
+        ("tooltip-shadow-hint-bottom", 206, 1340, 2, sb),
+        ("tooltip-shadow-hint-left", 212, 1340, sl, 2),
+        ("tooltip-shadow-hint-right", 222, 1340, sr, 2),
+    ]:
+        ET.SubElement(
+            tt_group,
+            f"{{{SVG_NS}}}rect",
+            {
+                "id": hid,
+                "x": str(hx),
+                "y": str(hy),
+                "width": str(hw),
+                "height": str(hh),
+                "style": "fill:#b74aff;stroke:none",
+            },
+        )
+
+    print("Added 21 warm-cream Kvantum tooltip SVG elements")
+
+
 def _replace_scrollbar_svg_elements(svg_text: str) -> str:
-    """Replace KvOxygen's incomplete 12px scrollbar slices and restyle itemview-toggled."""
+    """Replace KvOxygen's incomplete 12px scrollbar slices, restyle itemview-toggled, and add tooltips."""
     root = ET.fromstring(svg_text)
     _restyle_itemview_toggled(root)
 
@@ -441,9 +746,9 @@ def _replace_scrollbar_svg_elements(svg_text: str) -> str:
                 parent.remove(child)
                 removed += 1
 
-    # Expand canvas height to house complete 9-patch scrollbar assets.
+    # Expand canvas height to house complete 9-patch scrollbar and tooltip assets.
     root.attrib["width"] = "450"
-    root.attrib["height"] = "1420"
+    root.attrib["height"] = "1440"
 
     sb_group = ET.SubElement(root, f"{{{SVG_NS}}}g", {"id": "washi-scrollbar-widgets"})
     _add_groove_9patch(sb_group, "groove-normal", 24, 1264, inner=24)
@@ -486,6 +791,8 @@ def _replace_scrollbar_svg_elements(svg_text: str) -> str:
     _add_grip(sb_group, "grip-normal", 284, 1274, "#8e7f72")
     _add_grip(sb_group, "grip-focused", 316, 1274, "#385c8c")
     _add_grip(sb_group, "grip-pressed", 348, 1274, "#2e5487")
+
+    _add_tooltip_widgets(root)
 
     print(f"Replaced {removed} incomplete KvOxygen scrollbar elements with 39 full 9-patch elements")
     return ET.tostring(root, encoding="unicode", xml_declaration=False)
